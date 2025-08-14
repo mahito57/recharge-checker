@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recharge Adjuster</title>
+</head>
+<body>
+    <h2>Recharge Adjuster</h2>
+
+    <h3>Download Sample Files</h3>
+    <p>
+        <a href="/sample/client">Download Client Sample (.xlsx)</a><br>
+        <a href="/sample/trigger">Download Trigger Sample (.xlsx)</a>
+    </p>
+
+    <hr>
+
+    <!-- Upload forms -->
+    <form method="POST" enctype="multipart/form-data">
+        <h3>Upload Client Recharge File</h3>
+        <input type="file" name="client_file" accept=".xlsx">
+        <br><br>
+
+        <h3>Upload Trigger Data File</h3>
+        <input type="file" name="trigger_file" accept=".xlsx">
+        <br><br>
+
+        <button type="submit">Upload Selected Files</button>
+    </form>
+
+    <hr>
+    <!-- Process form -->
+    <form method="POST">
+        <input type="hidden" name="process" value="1">
+        <button type="submit">Process Recharge File</button>
+    </form>
+
+    <br>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul>
+          {% for message in messages %}
+            <li><strong>{{ message }}</strong></li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+</body>
+</html>

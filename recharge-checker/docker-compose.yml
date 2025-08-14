@@ -1,0 +1,11 @@
+
+services:
+  recharge-checker:
+    build: .
+    container_name: recharge_checker_app
+    ports:
+      - "5050:5050"
+    volumes:
+      - ./inputs:/app/inputs
+      - ./outputs:/app/outputs
+    restart: unless-stopped
